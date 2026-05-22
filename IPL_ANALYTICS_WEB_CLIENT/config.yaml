@@ -1,0 +1,8 @@
+app:
+  host: 127.0.0.1
+  port: 7000
+  debug: true
+
+api:
+  base_url: http://127.0.0.1:5000
+  timeout_seconds: 5

@@ -1,0 +1,11 @@
+app:
+  title: Gapminder Data Insight Dashboard
+  debug: true
+
+data:
+  gapminder_csv: gapminder.csv
+  default_year: 2007
+
+charts:
+  primary_color: "#3176B1"
+  template: ggplot2

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPL Analytics Web Client</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: #111827;
+            background: #f8fafc;
+        }
+
+        main {
+            width: min(920px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 32px 0;
+        }
+
+        h1 {
+            margin: 0 0 24px;
+            font-size: 32px;
+        }
+
+        form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            align-items: end;
+            padding: 20px;
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        select,
+        button {
+            width: 100%;
+            min-height: 42px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        select {
+            background: #ffffff;
+            padding: 0 10px;
+        }
+
+        button {
+            cursor: pointer;
+            background: #2563eb;
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .alert {
+            margin-bottom: 16px;
+            padding: 12px 14px;
+            border-radius: 6px;
+            background: #fef2f2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+
+        .result {
+            margin-top: 24px;
+            padding: 20px;
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+        }
+
+        .result dl {
+            display: grid;
+            grid-template-columns: minmax(160px, 240px) 1fr;
+            gap: 12px 16px;
+            margin: 0;
+        }
+
+        .result dt {
+            font-weight: 700;
+        }
+
+        .result dd {
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+<main>
+    <h1>IPL Team Comparison</h1>
+
+    {% if error %}
+        <div class="alert">{{ error }}</div>
+    {% endif %}
+
+    <form action="{{ url_for('ipl_client.team_vs_team') }}" method="get">
+        <div>
+            <label for="team1">Team 1</label>
+            <select id="team1" name="team1" required>
+                <option value="">Select Team 1</option>
+                {% for item in teams %}
+                    <option value="{{ item }}" {% if item == selected_team1 %}selected{% endif %}>{{ item }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div>
+            <label for="team2">Team 2</label>
+            <select id="team2" name="team2" required>
+                <option value="">Select Team 2</option>
+                {% for item in teams %}
+                    <option value="{{ item }}" {% if item == selected_team2 %}selected{% endif %}>{{ item }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <button type="submit">Find Record</button>
+    </form>
+
+    {% if result %}
+        <section class="result">
+            <h2>Comparison Result</h2>
+            <dl>
+                {% for key, value in result.items() %}
+                    <dt>{{ key }}</dt>
+                    <dd>{{ value }}</dd>
+                {% endfor %}
+            </dl>
+        </section>
+    {% endif %}
+</main>
+</body>
+</html>
